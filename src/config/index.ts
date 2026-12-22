@@ -4,7 +4,7 @@ export const SITE_CONFIG: SiteConfig = {
   title: "Delon Satria Wongsodirejo — Tarumanagara University",
   author: "Delon Satria Wongsodirejo",
   description:
-    "Software Engineer based in San Francisco, USA. I specialize in UI design, web and mobile application development and maintenance.",
+    "Information Systems student at Tarumanagara University, specializing in web development and UI/UX design.",
   lang: "en",
   siteLogo: "/Delon pic.jpg",
   navLinks: [
