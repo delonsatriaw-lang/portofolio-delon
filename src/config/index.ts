@@ -31,6 +31,14 @@ export const SITE_CONTENT: SiteContent = {
   },
   experience: [
     {
+      company: "PT Wide Technologies Indonesia",
+      position: "Software Engineer (Internship)",
+      startDate: "February 2026",
+      endDate: "August 2026",
+      summary:
+        "I was an intern at PT Wide Technologies Indonesia, a technology company specializing in comprehensive banking and financial systems. In this role, I actively supported the team in delivering secure, efficient, and innovative digital banking solutions. This opportunity has significantly broadened my understanding of the fintech industry and enterprise-level system operations.",
+    },
+    {
       company: "Dewan Perwakilan Mahasiswa FTI",
       position: "Public Relation Member",
       startDate: "July 2024",
