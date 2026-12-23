@@ -10,7 +10,7 @@ interface Props {
 const { projects } = Astro.props;
 ---
 
-<div class="bg-mist">
+<div class="bg-panel">
   <Section text="Featured Projects" href="projects">
     <div class="projects grid gap-x-10 gap-y-14 md:grid-cols-2">
       {
@@ -24,7 +24,7 @@ const { projects } = Astro.props;
               height="825"
             />
             <div class="mt-5">
-              <h3 class="font-serif text-2xl font-bold text-black">{name}</h3>
+              <h3 class="font-serif text-2xl font-bold">{name}</h3>
               <p class="mt-2 max-w-[52ch] text-base">{summary}</p>
               <div class="mt-4 flex gap-6 text-sm font-semibold text-primary">
                 <a class="link" href={linkSource} target="_blank">
