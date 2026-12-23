@@ -4,10 +4,11 @@
   --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
   --font-serif: "Gabarito Variable", ui-serif, serif;
 
-  --color-primary: #2563eb;
-  --color-neutral: #94a3b8;
-  --color-white: #e2e8f0;
-  --color-black: #0e141b;
+  --color-primary: #db0008;
+  --color-neutral: #5b5a63;
+  --color-white: #ffffff;
+  --color-black: #1f1d22;
+  --color-mist: #e9ecee;
 
   --text-xs: 0.875rem;
   --text-xs--line-height: 1.125rem;
@@ -39,15 +40,29 @@
   --tracking-tightest: -2px;
   --tracking-tighter: -1px;
   --tracking-tight: -0.25px;
+}
 
-  --animate-slide-in: slide-in 600ms ease both;
+.nav-item.is-active {
+  border-color: currentColor;
+}
 
-  @keyframes slide-in {
-    10% {
-      transform: translateY(-100%);
-    }
-    100% {
-      transform: translateY(0);
-    }
-  }
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.link:hover {
+  text-decoration-thickness: 4px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-black);
+  outline-offset: 3px;
+}
+
+header :focus-visible,
+#hero :focus-visible,
+footer :focus-visible {
+  outline-color: var(--color-white);
 }
