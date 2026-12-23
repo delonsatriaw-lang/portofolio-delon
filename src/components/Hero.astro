@@ -1,27 +1,52 @@
 ---
-import type { HeroProps } from "@types";
-type Props = HeroProps;
+import { Image } from "astro:assets";
+import type { AboutProps, HeroProps } from "@types";
 
-const { name, specialty, summary, email } = Astro.props;
+type Props = HeroProps & Pick<AboutProps, "image">;
+
+const { name, specialty, summary, email, image } = Astro.props;
+// Keep the family name on its own line
+const words = name.split(" ");
+const nameLines = [words.slice(0, -1).join(" "), words.at(-1)];
 ---
 
-<section class="py-24 md:py-32" id="#hero">
-  <h1
-    class="mb-1.5 font-serif text-7xl font-bold tracking-tightest text-white sm:text-8xl md:mb-0 md:text-9xl"
+<section class="overflow-hidden bg-primary text-white" id="hero">
+  <div
+    class="mx-auto grid max-w-6xl px-5 md:px-8 lg:grid-cols-[minmax(0,1fr)_29rem] lg:gap-4"
   >
-    {name}
-  </h1>
-  <p
-    class="mb-9 font-serif text-4xl leading-[46px] font-bold tracking-tighter text-primary sm:text-5xl md:text-6xl"
-  >
-    {specialty}
-  </p>
-  <p class="mb-16 text-base font-normal text-neutral md:text-lg">
-    {summary}
-  </p>
-
-  <a
-    class="inline-block rounded-full bg-primary px-8 py-5 text-sm leading-5 font-medium text-[#fff]"
-    href={`mailto:${email}`}>Get in Touch</a
-  >
+    <div class="pt-12 pb-10 lg:pt-16 lg:pb-16">
+      <h1 class="hero-name font-serif font-extrabold">
+        {nameLines.map((line) => <span class="block">{line} </span>)}
+      </h1>
+      <p class="mt-6 font-serif text-xl font-semibold md:text-3xl">
+        {specialty}
+      </p>
+      <p class="mt-6 max-w-[60ch] text-base">{summary}</p>
+      <a
+        class="mt-9 inline-block rounded-md bg-white px-7 py-4 text-sm font-semibold text-black hover:bg-black hover:text-white"
+        href={`mailto:${email}`}>Get in Touch</a
+      >
+    </div>
+    <Image
+      class="mx-auto aspect-[96/100] w-full max-w-sm self-end object-cover object-bottom lg:aspect-[96/102] lg:max-w-none"
+      src={image}
+      width="960"
+      height="1280"
+      alt={name}
+      loading="eager"
+    />
+  </div>
 </section>
+
+<style>
+  .hero-name {
+    font-size: clamp(2.9rem, 13.4vw, 6.75rem);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+  }
+  @media (min-width: 64rem) {
+    .hero-name {
+      font-size: clamp(4.75rem, 7.9vw, 6.6rem);
+    }
+  }
+</style>
