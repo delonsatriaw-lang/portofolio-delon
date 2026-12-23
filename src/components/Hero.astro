@@ -10,7 +10,7 @@ const words = name.split(" ");
 const nameLines = [words.slice(0, -1).join(" "), words.at(-1)];
 ---
 
-<section class="overflow-hidden bg-primary text-white" id="hero">
+<section class="overflow-hidden bg-panel text-white" id="hero">
   <div
     class="mx-auto grid max-w-6xl px-5 md:px-8 lg:grid-cols-[minmax(0,1fr)_29rem] lg:gap-4"
   >
@@ -18,20 +18,20 @@ const nameLines = [words.slice(0, -1).join(" "), words.at(-1)];
       <h1 class="hero-name font-serif font-extrabold">
         {nameLines.map((line) => <span class="block">{line} </span>)}
       </h1>
-      <p class="mt-6 font-serif text-xl font-semibold md:text-3xl">
+      <p class="mt-6 font-serif text-xl font-semibold text-primary md:text-3xl">
         {specialty}
       </p>
       <p class="mt-6 max-w-[60ch] text-base">{summary}</p>
       <a
-        class="mt-9 inline-block rounded-md bg-white px-7 py-4 text-sm font-semibold text-black hover:bg-black hover:text-white"
+        class="mt-9 inline-block rounded-md bg-primary px-7 py-4 text-sm font-semibold text-black hover:bg-white"
         href={`mailto:${email}`}>Get in Touch</a
       >
     </div>
     <Image
-      class="mx-auto aspect-[96/100] w-full max-w-sm self-end object-cover object-bottom lg:aspect-[96/102] lg:max-w-none"
+      class="mx-auto w-full max-w-sm self-end lg:max-w-none"
       src={image}
       width="960"
-      height="1280"
+      height="1020"
       alt={name}
       loading="eager"
     />
