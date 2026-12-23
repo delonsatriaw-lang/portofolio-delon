@@ -4,11 +4,11 @@
   --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
   --font-serif: "Gabarito Variable", ui-serif, serif;
 
-  --color-primary: #db0008;
-  --color-neutral: #5b5a63;
-  --color-white: #ffffff;
-  --color-black: #1f1d22;
-  --color-mist: #e9ecee;
+  --color-primary: #f0b472;
+  --color-neutral: #9db4b5;
+  --color-white: #edf3f2;
+  --color-black: #0b1c20;
+  --color-panel: #12313a;
 
   --text-xs: 0.875rem;
   --text-xs--line-height: 1.125rem;
@@ -57,7 +57,7 @@
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-black);
+  outline: 3px solid var(--color-primary);
   outline-offset: 3px;
 }
 
