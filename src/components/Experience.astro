@@ -12,9 +12,9 @@ const { experience } = Astro.props;
 <Section text="Experience" href="experience">
   {
     experience.map(({ company, position, startDate, endDate, summary }) => (
-      <article class="grid gap-x-12 gap-y-5 border-t-2 border-black py-9 md:grid-cols-[17rem_minmax(0,1fr)] md:py-11">
+      <article class="grid gap-x-12 gap-y-5 border-t border-neutral/40 py-9 md:grid-cols-[17rem_minmax(0,1fr)] md:py-11">
         <div>
-          <h3 class="font-serif text-xl font-semibold text-black">{company}</h3>
+          <h3 class="font-serif text-xl font-semibold">{company}</h3>
           <p class="mt-2 text-sm text-neutral">
             {startDate} — {endDate}
           </p>
