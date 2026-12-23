@@ -10,50 +10,54 @@ interface Props {
 const { projects } = Astro.props;
 ---
 
-<Section text="Featured Projects" href="projects">
-  {
-    projects.map(({ name, summary, image, linkPreview, linkSource }, index) => {
-      const top = 98 + index * 40;
-      return (
-        <div
-          style={`top: ${top}px;`}
-          class="sticky mb-12 rounded-2xl border border-neutral/20 bg-black"
-        >
-          <div class="bg-difu relative z-[1] grid h-[580px] w-full grid-rows-2 rounded-2xl bg-[#1c232d]/85 before:absolute before:inset-0 before:z-[-1] before:rounded-2xl before:bg-[url(/raja.png)] before:bg-[length:128px] before:bg-repeat before:opacity-[5%] before:content-[''] sm:grid-cols-2 sm:grid-rows-1 md:h-96">
-            <div class="px-6 pt-12">
-              <h3 class="mb-5 font-serif text-3xl font-medium text-primary">
-                {name}
-              </h3>
-              <p class="text-base text-neutral">{summary}</p>
-              <div class="flex gap-5 pt-10 text-white">
-                <a
-                  href={linkSource}
-                  target="_blank"
-                  class="after:relative after:bottom-[-5px] after:content-[url(/external.svg)] hover:underline"
-                >
+<div class="bg-mist">
+  <Section text="Featured Projects" href="projects">
+    <div class="projects grid gap-x-10 gap-y-14 md:grid-cols-2">
+      {
+        projects.map(({ name, summary, image, linkPreview, linkSource }) => (
+          <article>
+            <Image
+              class="aspect-[16/11] w-full object-cover"
+              src={image}
+              alt={name}
+              width="1200"
+              height="825"
+            />
+            <div class="mt-5">
+              <h3 class="font-serif text-2xl font-bold text-black">{name}</h3>
+              <p class="mt-2 max-w-[52ch] text-base">{summary}</p>
+              <div class="mt-4 flex gap-6 text-sm font-semibold text-primary">
+                <a class="link" href={linkSource} target="_blank">
                   Source
                 </a>
-                <a
-                  href={linkPreview}
-                  target="_blank"
-                  class="after:relative after:bottom-[-5px] after:content-[url(/external.svg)] hover:underline"
-                >
+                <a class="link" href={linkPreview} target="_blank">
                   Preview
                 </a>
               </div>
             </div>
-            <div class="flex items-end justify-end overflow-hidden">
-              <Image
-                class="h-full w-[95%] rounded-ss-xl rounded-ee-2xl object-none object-left-top sm:h-[85%] sm:w-full"
-                src={image}
-                alt={name}
-                width="736"
-                height="483"
-              />
-            </div>
-          </div>
-        </div>
-      );
-    })
+          </article>
+        ))
+      }
+    </div>
+  </Section>
+</div>
+
+<style>
+  .projects article:first-child img {
+    object-position: 50% 34%;
   }
-</Section>
+  @media (min-width: 48rem) {
+    /* The first project leads: wide photo with its text alongside */
+    .projects article:first-child {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      align-items: end;
+      gap: 2.5rem;
+    }
+    .projects article:first-child h3 {
+      font-size: var(--text-5xl);
+      line-height: 1.1;
+    }
+  }
+</style>

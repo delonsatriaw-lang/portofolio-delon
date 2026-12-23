@@ -4,7 +4,7 @@ export const SITE_CONFIG: SiteConfig = {
   title: "Delon Satria Wongsodirejo — Tarumanagara University",
   author: "Delon Satria Wongsodirejo",
   description:
-    "Information Systems student at Tarumanagara University, specializing in web development and UI/UX design.",
+    "Information Systems student at Tarumanagara University, providing software testing, social media marketing, content marketing, and video editing services.",
   lang: "en",
   siteLogo: "/Delon pic.jpg",
   navLinks: [
@@ -26,7 +26,7 @@ export const SITE_CONTENT: SiteContent = {
     name: "Delon Satria Wongsodirejo",
     specialty: "Tarumanagara University",
     summary:
-      "Im Information System student in Tarumanagara University. I specialize in Web Development and UI/UX Design..",
+      "I’m an Information Systems student at Tarumanagara University. I provide software testing, social media marketing, content marketing, and video editing services. I test websites and applications to find bugs and improve the user experience, plan and create social media content that helps brands reach their audience, and edit video footage with transitions and effects for a polished final result.",
     email: "delonsatriaw@gmail.com",
   },
   experience: [
