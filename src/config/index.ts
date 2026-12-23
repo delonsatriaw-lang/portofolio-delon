@@ -6,7 +6,7 @@ export const SITE_CONFIG: SiteConfig = {
   description:
     "Information Systems student at Tarumanagara University, providing software testing, social media marketing, content marketing, and video editing services.",
   lang: "en",
-  siteLogo: "/Delon pic.jpg",
+  siteLogo: "/portrait.webp",
   navLinks: [
     { text: "Experience", href: "#experience" },
     { text: "Projects", href: "#projects" },
@@ -95,7 +95,7 @@ export const SITE_CONTENT: SiteContent = {
 
       Delon is actively developing his skills in programming, database management, and project management. Motivated and adaptable, he is eager to continue learning and contributing to the evolving world of technology.
     `,
-    image: "/Delon pic.jpg",
+    image: "/portrait.webp",
   },
 };
 
